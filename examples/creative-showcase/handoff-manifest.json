@@ -1,0 +1,44 @@
+{
+  "artifact_path": "examples/creative-showcase/index.html",
+  "contract_path": "examples/creative-showcase/contract.json",
+  "source_context": [
+    "user brief: 参考图片为我设计一个展示网站",
+    "attached reference screenshot summarized during the original skill run",
+    "assumption: original creative showcase brand and placeholder works are acceptable"
+  ],
+  "assets": [
+    {
+      "path": "examples/creative-showcase/assets/showcase-mark.svg",
+      "role": "local brand mark"
+    }
+  ],
+  "states": [
+    "desktop gallery view",
+    "mobile stacked view",
+    "filtered category view",
+    "saved card state",
+    "compact density view",
+    "focus mode theme"
+  ],
+  "variants": [
+    "default bright gallery",
+    "focus mode",
+    "compact density"
+  ],
+  "responsive_targets": [
+    "desktop 1440x1000",
+    "mobile 390x844"
+  ],
+  "exports": [
+    "html",
+    "standalone-html",
+    "handoff"
+  ],
+  "verification_evidence": [
+    "examples/creative-showcase/screenshots/desktop-gallery.png",
+    "examples/creative-showcase/screenshots/mobile-gallery.png"
+  ],
+  "design_intent": "Create an original showcase website inspired by the reference image's creative-gallery structure: top navigation, left utility rail, masonry visual cards, creator metadata, category filtering, and responsive browsing.",
+  "constraints": [],
+  "open_questions": []
+}

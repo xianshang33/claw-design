@@ -1,0 +1,1306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prismary Studio Showcase</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f7f4;
+      --surface: #ffffff;
+      --surface-2: #efefea;
+      --ink: #151518;
+      --muted: #696a70;
+      --line: #deded8;
+      --soft-line: rgba(22, 22, 24, 0.1);
+      --accent: #ff6b57;
+      --mint: #68d8c4;
+      --gold: #f5c451;
+      --blue: #6aa7ff;
+      --green: #6aae62;
+      --shadow: 0 18px 44px rgba(20, 20, 20, 0.08);
+      --radius: 8px;
+      --gap: 18px;
+      --rail: 76px;
+      --top: 76px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    body.focus {
+      --bg: #111214;
+      --surface: #191a1d;
+      --surface-2: #24262a;
+      --ink: #f5f3ed;
+      --muted: #b4b1a9;
+      --line: #303238;
+      --soft-line: rgba(255, 255, 255, 0.14);
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.34);
+      color-scheme: dark;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: var(--rail) minmax(0, 1fr);
+      grid-template-rows: var(--top) minmax(0, 1fr);
+    }
+
+    .topbar {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 0 24px 0 22px;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      border-bottom: 1px solid var(--soft-line);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 220px;
+    }
+
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 1px var(--soft-line);
+    }
+
+    .brand-name {
+      font-size: 24px;
+      font-weight: 760;
+      line-height: 1;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 38px;
+      min-width: 146px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: var(--surface);
+      white-space: nowrap;
+    }
+
+    .status-pill svg,
+    .icon-button svg,
+    .rail-button svg,
+    .save-button svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      min-width: 250px;
+    }
+
+    .select-button,
+    .upgrade-button {
+      height: 38px;
+      border: 0;
+      border-radius: 8px;
+      padding: 0 14px;
+      color: var(--ink);
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .upgrade-button {
+      background: var(--ink);
+      color: var(--surface);
+      min-width: 142px;
+      justify-content: center;
+    }
+
+    .icon-button {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--ink);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+    }
+
+    .rail {
+      grid-column: 1;
+      grid-row: 2;
+      position: sticky;
+      top: var(--top);
+      height: calc(100vh - var(--top));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--soft-line);
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      z-index: 20;
+    }
+
+    .rail-group {
+      width: 54px;
+      padding: 10px 0;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rail-button {
+      width: 42px;
+      height: 42px;
+      border: 0;
+      border-radius: 50%;
+      color: var(--ink);
+      background: transparent;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .rail-button.primary {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    .rail-button.active {
+      background: var(--surface-2);
+    }
+
+    .main {
+      grid-column: 2;
+      grid-row: 2;
+      min-width: 0;
+      padding: 18px 28px 46px;
+    }
+
+    .category-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 18px;
+    }
+
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab {
+      height: 44px;
+      border: 0;
+      border-radius: 8px;
+      padding: 0 18px;
+      color: var(--muted);
+      background: transparent;
+      font-size: 17px;
+      white-space: nowrap;
+    }
+
+    .tab.active {
+      color: var(--ink);
+      background: var(--surface);
+      box-shadow: inset 0 0 0 1px var(--soft-line);
+    }
+
+    .tweak-panel {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 10px 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .density-control {
+      display: grid;
+      grid-template-columns: auto 92px;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .density-control input {
+      width: 92px;
+      accent-color: var(--accent);
+    }
+
+    .switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .switch input {
+      width: 40px;
+      height: 22px;
+      accent-color: var(--ink);
+    }
+
+    .hero-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.8fr);
+      gap: var(--gap);
+      margin-bottom: 18px;
+    }
+
+    .hero-panel,
+    .brief-panel {
+      min-height: 230px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: inset 0 0 0 1px var(--soft-line);
+    }
+
+    .hero-panel {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.9fr) minmax(280px, 1.1fr);
+      isolation: isolate;
+    }
+
+    .hero-copy {
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 720;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 8px 0 0;
+      max-width: 560px;
+      font-size: clamp(32px, 5vw, 64px);
+      line-height: 0.96;
+      font-weight: 820;
+    }
+
+    .hero-copy p {
+      margin: 14px 0 0;
+      max-width: 520px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      height: 30px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--surface-2) 70%, transparent);
+    }
+
+    .hero-art {
+      min-height: 230px;
+      position: relative;
+      background:
+        radial-gradient(circle at 26% 24%, rgba(255, 107, 87, 0.95) 0 10%, transparent 11%),
+        radial-gradient(circle at 67% 28%, rgba(104, 216, 196, 0.95) 0 12%, transparent 13%),
+        radial-gradient(circle at 56% 70%, rgba(245, 196, 81, 0.95) 0 16%, transparent 17%),
+        linear-gradient(135deg, #252832 0%, #566270 45%, #f2ede1 46%, #f2ede1 100%);
+      overflow: hidden;
+    }
+
+    .hero-art::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      border-radius: 8px;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,0.24) 1px, transparent 1px) 0 0 / 28px 28px,
+        linear-gradient(rgba(255,255,255,0.24) 1px, transparent 1px) 0 0 / 28px 28px;
+      mix-blend-mode: screen;
+    }
+
+    .hero-art::after {
+      content: "";
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      right: 24px;
+      bottom: -42px;
+      border-radius: 50%;
+      background: conic-gradient(from 25deg, var(--accent), var(--gold), var(--mint), var(--blue), var(--accent));
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.22);
+    }
+
+    .brief-panel {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .brief-panel h2 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.1;
+    }
+
+    .brief-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .brief-stat {
+      min-height: 82px;
+      border-radius: 8px;
+      padding: 14px;
+      background: var(--surface-2);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .brief-stat strong {
+      font-size: 24px;
+    }
+
+    .brief-stat span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .feed {
+      column-width: 316px;
+      column-gap: var(--gap);
+    }
+
+    body.compact .feed {
+      column-width: 260px;
+    }
+
+    .card {
+      display: inline-block;
+      width: 100%;
+      margin: 0 0 var(--gap);
+      break-inside: avoid;
+      border-radius: var(--radius);
+      background: var(--surface);
+      overflow: hidden;
+      box-shadow: inset 0 0 0 1px var(--soft-line);
+      transition: transform 180ms ease, box-shadow 180ms ease, opacity 160ms ease;
+    }
+
+    .card[hidden] {
+      display: none;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow), inset 0 0 0 1px var(--soft-line);
+    }
+
+    .artwork {
+      min-height: var(--art-h, 240px);
+      position: relative;
+      overflow: hidden;
+      background: var(--art-bg, #ddd);
+    }
+
+    body.compact .artwork {
+      min-height: calc(var(--art-h, 240px) * 0.78);
+    }
+
+    .card-body {
+      min-height: 64px;
+      padding: 13px 14px 14px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .creator {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+      background: var(--avatar, var(--accent));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 780;
+    }
+
+    .creator-text {
+      min-width: 0;
+    }
+
+    .creator-text strong {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 17px;
+      font-weight: 640;
+    }
+
+    .creator-text span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .save-button {
+      width: 32px;
+      height: 32px;
+      border: 0;
+      border-radius: 50%;
+      color: var(--muted);
+      background: transparent;
+      display: grid;
+      place-items: center;
+    }
+
+    .save-button.saved {
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 16%, transparent);
+    }
+
+    .save-button.saved svg {
+      fill: currentColor;
+    }
+
+    .art-collage {
+      --art-h: 326px;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,0.65) 1px, transparent 1px) 0 0 / 36px 36px,
+        linear-gradient(135deg, #111 0%, #252525 55%, #f2eee5 56%, #f2eee5 100%);
+    }
+
+    .art-collage::before {
+      content: "NEW\A COLLECTION";
+      white-space: pre;
+      position: absolute;
+      left: 26px;
+      top: 28px;
+      color: #fff;
+      font-size: 38px;
+      line-height: 0.92;
+      font-weight: 860;
+      font-family: Georgia, serif;
+    }
+
+    .art-collage::after {
+      content: "";
+      position: absolute;
+      width: 146px;
+      height: 146px;
+      right: 34px;
+      bottom: 28px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 26%, #f5d2bd 0 15%, transparent 16%),
+        linear-gradient(#222 0 54%, #e7e0d5 55%);
+      border: 9px solid #fff;
+    }
+
+    .art-desk {
+      --art-h: 214px;
+      background:
+        linear-gradient(20deg, rgba(255,255,255,0.35), transparent 40%),
+        repeating-linear-gradient(90deg, #7a5137 0 38px, #6b442d 39px 76px);
+    }
+
+    .art-desk::before {
+      content: "";
+      position: absolute;
+      width: 178px;
+      height: 100px;
+      left: 62px;
+      top: 42px;
+      transform: rotate(-9deg);
+      border-radius: 4px;
+      background:
+        linear-gradient(#eee7d7, #eee7d7),
+        repeating-linear-gradient(#b9a783 0 1px, transparent 2px 17px);
+      box-shadow: 84px 38px 0 -10px #ddcdb0, -34px 18px 0 -20px #a87e5b;
+    }
+
+    .art-city {
+      --art-h: 204px;
+      background: linear-gradient(#94cff1 0 44%, #d9c4a5 45% 50%, #474946 51%);
+    }
+
+    .art-city::before {
+      content: "";
+      position: absolute;
+      inset: 30px 26px 58px;
+      border-radius: 6px;
+      background:
+        linear-gradient(90deg, #c6a777 0 18%, #efe0c3 19% 22%, #c6a777 23% 42%, #efe0c3 43% 46%, #c6a777 47%),
+        repeating-linear-gradient(90deg, transparent 0 28px, rgba(0,0,0,0.16) 29px 31px);
+      box-shadow: 0 84px 0 18px #7d6d5a;
+    }
+
+    .art-city::after {
+      content: "";
+      position: absolute;
+      width: 130px;
+      height: 62px;
+      right: 54px;
+      top: 24px;
+      border-radius: 4px;
+      background: radial-gradient(circle at 45% 35%, #f4b3a5 0 18%, #725c55 19% 54%, #f0d1c6 55%);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    .art-garden {
+      --art-h: 304px;
+      background: linear-gradient(#a7d9ef 0 43%, #5c9a67 44%);
+    }
+
+    .art-garden::before,
+    .art-garden::after {
+      content: "";
+      position: absolute;
+      border-radius: 50% 50% 10% 10%;
+      background:
+        radial-gradient(circle at 30% 22%, #4e9a58 0 18%, transparent 19%),
+        radial-gradient(circle at 66% 24%, #76b76d 0 20%, transparent 21%),
+        linear-gradient(#d5c29c 0 32%, #a97745 33% 100%);
+      box-shadow: 0 18px 0 #61895c;
+    }
+
+    .art-garden::before {
+      width: 190px;
+      height: 160px;
+      left: 44px;
+      top: 48px;
+    }
+
+    .art-garden::after {
+      width: 150px;
+      height: 130px;
+      right: 42px;
+      top: 82px;
+    }
+
+    .art-character {
+      --art-h: 286px;
+      background: #65c6df;
+    }
+
+    .art-character::before {
+      content: "";
+      position: absolute;
+      width: 168px;
+      height: 104px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) rotate(3deg);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 40% 35%, #1f1f24 0 3%, transparent 4%),
+        radial-gradient(circle at 60% 35%, #1f1f24 0 3%, transparent 4%),
+        radial-gradient(circle at 32% 62%, #ff705e 0 14%, transparent 15%),
+        radial-gradient(circle at 70% 60%, #ff705e 0 16%, transparent 17%),
+        linear-gradient(#ffa2bb, #ffa2bb);
+    }
+
+    .art-character::after {
+      content: "";
+      position: absolute;
+      width: 92px;
+      height: 36px;
+      left: 52%;
+      top: 60%;
+      transform: translate(-50%, -50%) rotate(-12deg);
+      border-radius: 999px;
+      background: #ff6d57;
+    }
+
+    .art-underwater {
+      --art-h: 376px;
+      background:
+        radial-gradient(circle at 25% 35%, rgba(255,255,255,0.45) 0 2px, transparent 3px),
+        radial-gradient(circle at 70% 28%, rgba(255,255,255,0.38) 0 2px, transparent 3px),
+        linear-gradient(165deg, #79e3ed 0%, #3fabc2 45%, #dff7ee 100%);
+    }
+
+    .art-underwater::before {
+      content: "";
+      position: absolute;
+      width: 160px;
+      height: 248px;
+      left: 36%;
+      top: 20%;
+      transform: rotate(-16deg);
+      border-radius: 50% 50% 42% 42%;
+      background:
+        radial-gradient(circle at 50% 16%, #d7b196 0 11%, transparent 12%),
+        linear-gradient(#3f78bc 0 55%, #f4f2e8 56%);
+      filter: blur(0.2px);
+    }
+
+    .art-land {
+      --art-h: 432px;
+      background:
+        repeating-linear-gradient(8deg, rgba(255,255,255,0.1) 0 3px, transparent 4px 22px),
+        linear-gradient(#b7ce8d 0 42%, #759b5b 43% 100%);
+    }
+
+    .art-land::before {
+      content: "";
+      position: absolute;
+      left: 12%;
+      right: 8%;
+      bottom: 22%;
+      height: 48px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, #eee8d8 0 38%, transparent 40%) 0 0 / 48px 48px;
+    }
+
+    .art-land::after {
+      content: "";
+      position: absolute;
+      width: 124px;
+      height: 134px;
+      right: 18%;
+      top: 32%;
+      border-radius: 50% 50% 8px 8px;
+      background:
+        radial-gradient(circle at 50% 22%, #d8b39e 0 13%, transparent 14%),
+        linear-gradient(#f3f0e6 0 48%, #74492d 49%);
+    }
+
+    .art-cinema {
+      --art-h: 210px;
+      background:
+        radial-gradient(circle at 60% 55%, rgba(255, 64, 47, 0.3), transparent 23%),
+        linear-gradient(170deg, #043a3b 0%, #072125 65%, #101010 100%);
+    }
+
+    .art-cinema::before {
+      content: "cinema";
+      position: absolute;
+      left: 98px;
+      top: 56px;
+      color: #ff5d5b;
+      font-size: 28px;
+      font-style: italic;
+      text-shadow: 0 0 16px #ff5d5b;
+    }
+
+    .art-flowers {
+      --art-h: 342px;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,0.45) 1px, transparent 1px) 0 0 / 14px 14px,
+        linear-gradient(#b8e4ef, #d8f2f2 44%, #c9e79f);
+    }
+
+    .art-flowers::before {
+      content: "";
+      position: absolute;
+      inset: 24px 16px;
+      background:
+        radial-gradient(circle at 20% 65%, #ff7a1a 0 5%, transparent 6%),
+        radial-gradient(circle at 32% 34%, #ff7a1a 0 7%, transparent 8%),
+        radial-gradient(circle at 48% 57%, #ffd64c 0 6%, transparent 7%),
+        radial-gradient(circle at 63% 30%, #f8f4d9 0 6%, transparent 7%),
+        radial-gradient(circle at 72% 73%, #e35078 0 6%, transparent 7%),
+        radial-gradient(circle at 84% 48%, #fb8a36 0 7%, transparent 8%),
+        radial-gradient(circle at 42% 78%, #f1de95 0 6%, transparent 7%),
+        radial-gradient(circle at 12% 42%, #f4b6d0 0 6%, transparent 7%);
+      filter: saturate(1.12);
+    }
+
+    .art-launch {
+      --art-h: 382px;
+      background: #f4f4f1;
+    }
+
+    .art-launch::before {
+      content: "IDEAS WITH LIFTOFF";
+      position: absolute;
+      left: 50%;
+      top: 56px;
+      transform: translateX(-50%);
+      color: #111;
+      font-size: 28px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .art-launch::after {
+      content: "";
+      position: absolute;
+      width: 30px;
+      height: 170px;
+      left: 50%;
+      bottom: 56px;
+      transform: translateX(-50%);
+      border-radius: 999px 999px 8px 8px;
+      background: linear-gradient(#fbfbfb 0 16%, #f4a400 17% 83%, #efefef 84%);
+      box-shadow:
+        -44px 80px 0 -18px #fff,
+        44px 80px 0 -18px #fff,
+        0 94px 0 -16px #ff6b57;
+    }
+
+    .art-product {
+      --art-h: 250px;
+      background: linear-gradient(135deg, #f2f4f8 0 55%, #d7e2e9 56%);
+    }
+
+    .art-product::before {
+      content: "";
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 22px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.8), transparent),
+        conic-gradient(from 180deg, #1c1d20, #6aa7ff, #68d8c4, #f5c451, #1c1d20);
+      box-shadow: 0 24px 50px rgba(30, 60, 90, 0.18);
+    }
+
+    .art-architecture {
+      --art-h: 300px;
+      background: linear-gradient(#e5eceb 0 46%, #b3c3b3 47%);
+    }
+
+    .art-architecture::before {
+      content: "";
+      position: absolute;
+      left: 20%;
+      right: 20%;
+      bottom: 52px;
+      height: 170px;
+      border-radius: 70px 70px 8px 8px;
+      background:
+        repeating-linear-gradient(90deg, transparent 0 26px, rgba(80,80,80,0.24) 27px 30px),
+        linear-gradient(#d3be91 0 34%, #7f9b66 35% 46%, #d3be91 47%);
+      box-shadow:
+        -88px 44px 0 -34px #7f9b66,
+        88px 44px 0 -34px #7f9b66;
+    }
+
+    .empty-state {
+      display: none;
+      min-height: 260px;
+      place-items: center;
+      padding: 36px;
+      border-radius: var(--radius);
+      color: var(--muted);
+      background: var(--surface);
+      box-shadow: inset 0 0 0 1px var(--soft-line);
+      text-align: center;
+    }
+
+    .empty-state.visible {
+      display: grid;
+    }
+
+    @media (max-width: 1060px) {
+      :root {
+        --rail: 64px;
+      }
+
+      .status-pill {
+        display: none;
+      }
+
+      .hero-strip,
+      .hero-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      :root {
+        --rail: 0px;
+        --top: auto;
+        --gap: 14px;
+      }
+
+      .app-shell {
+        display: block;
+      }
+
+      .topbar {
+        position: sticky;
+        min-height: 66px;
+        padding: 10px 14px;
+      }
+
+      .brand {
+        min-width: 0;
+      }
+
+      .brand-name {
+        font-size: 20px;
+      }
+
+      .top-actions {
+        min-width: 0;
+        gap: 8px;
+      }
+
+      .select-button,
+      .upgrade-button {
+        display: none;
+      }
+
+      .rail {
+        position: sticky;
+        left: auto;
+        bottom: auto;
+        top: 66px;
+        width: auto;
+        height: auto;
+        transform: none;
+        border: 0;
+        background: color-mix(in srgb, var(--surface) 92%, transparent);
+        padding: 8px 14px;
+        backdrop-filter: blur(16px);
+      }
+
+      .rail-group {
+        width: auto;
+        height: 58px;
+        padding: 0 10px;
+        flex-direction: row;
+      }
+
+      .main {
+        padding: 14px 14px 34px;
+      }
+
+      .category-bar {
+        display: block;
+        margin-bottom: 14px;
+      }
+
+      .tabs {
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .tab {
+        height: 40px;
+        padding: 0 13px;
+        font-size: 15px;
+      }
+
+      .tweak-panel {
+        justify-content: space-between;
+      }
+
+      .hero-copy {
+        padding: 24px;
+      }
+
+      .hero-art {
+        min-height: 210px;
+      }
+
+      .brief-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .feed {
+        column-width: auto;
+        columns: 1;
+      }
+
+      body.compact .feed {
+        column-width: auto;
+      }
+
+      .artwork,
+      body.compact .artwork {
+        min-height: clamp(210px, var(--art-h, 260px), 360px);
+      }
+
+      .card-body {
+        grid-template-columns: 1fr;
+      }
+
+      .card-actions {
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar" data-screen-label="01 Top Navigation">
+      <div class="brand" aria-label="Prismary Studio">
+        <img src="assets/showcase-mark.svg" alt="">
+        <div class="brand-name">Prismary</div>
+      </div>
+      <div class="status-pill" aria-live="polite">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-7l0-7z"></path></svg>
+        <span>Creative feed live</span>
+      </div>
+      <div class="top-actions">
+        <button class="select-button" type="button">English
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path d="m7 10 5 5 5-5" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="icon-button" type="button" aria-label="Notifications" title="Notifications">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 6-3 8h18c0-2-3-1-3-8"></path><path d="M10 20h4"></path></svg>
+        </button>
+        <button class="upgrade-button" type="button">Upgrade <span aria-hidden="true">80</span></button>
+      </div>
+    </header>
+
+    <aside class="rail" aria-label="Quick tools">
+      <div class="rail-group">
+        <button class="rail-button primary" type="button" aria-label="Create" title="Create">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+        </button>
+        <button class="rail-button active" type="button" aria-label="Home" title="Home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8"></path><path d="M5 10v10h14V10"></path></svg>
+        </button>
+        <button class="rail-button" type="button" aria-label="Collections" title="Collections">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3z"></path><path d="m3 7 3-4h12l3 4"></path></svg>
+        </button>
+        <button class="rail-button" type="button" aria-label="Explore" title="Explore">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4 6 20l4-4 4 4 4-16z"></path></svg>
+        </button>
+        <button class="rail-button" type="button" aria-label="Profile" title="Profile">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="category-bar" data-screen-label="02 Category Filters">
+        <nav class="tabs" aria-label="Gallery categories">
+          <button class="tab active" type="button" data-filter="all">All</button>
+          <button class="tab" type="button" data-filter="branding">Branding</button>
+          <button class="tab" type="button" data-filter="posters">Posters & Ads</button>
+          <button class="tab" type="button" data-filter="illustration">Illustration</button>
+          <button class="tab" type="button" data-filter="ui">UI Layout</button>
+          <button class="tab" type="button" data-filter="character">Character Design</button>
+          <button class="tab" type="button" data-filter="product">Product Design</button>
+          <button class="tab" type="button" data-filter="architecture">Architectural Design</button>
+        </nav>
+        <div class="tweak-panel" aria-label="Display tweaks">
+          <label class="density-control">Density
+            <input id="density" type="range" min="0" max="1" step="1" value="0" aria-label="Display density">
+          </label>
+          <label class="switch">Focus
+            <input id="focusMode" type="checkbox" aria-label="Focus mode">
+          </label>
+        </div>
+      </section>
+
+      <section class="hero-strip" data-screen-label="03 Showcase Intro">
+        <div class="hero-panel">
+          <div class="hero-copy">
+            <div>
+              <div class="eyebrow">Curated visual systems</div>
+              <h1>Prismary Studio</h1>
+              <p>A discovery surface for campaign worlds, interface studies, product concepts, and character-led stories.</p>
+            </div>
+            <div class="hero-meta">
+              <span class="meta-chip">Live gallery</span>
+              <span class="meta-chip">12 featured works</span>
+              <span class="meta-chip">Original placeholder art</span>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true"></div>
+        </div>
+        <aside class="brief-panel">
+          <div>
+            <div class="eyebrow">This week</div>
+            <h2>Creative directions ready for review.</h2>
+          </div>
+          <div class="brief-grid">
+            <div class="brief-stat"><strong>8</strong><span>disciplines</span></div>
+            <div class="brief-stat"><strong>4</strong><span>interaction tweaks</span></div>
+            <div class="brief-stat"><strong>2</strong><span>viewports checked</span></div>
+            <div class="brief-stat"><strong>1</strong><span>handoff bundle</span></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="feed" data-screen-label="04 Masonry Showcase" aria-live="polite">
+        <article class="card" data-category="branding posters">
+          <div class="artwork art-collage" role="img" aria-label="Editorial collage concept poster"></div>
+          <div class="card-body">
+            <div class="creator"><span class="avatar" style="--avatar:#4c9c2e">D</span><div class="creator-text"><strong>Danni Field</strong><span>New Collection campaign</span></div></div>
+            <div class="card-actions"><span>25.5k views</span><button class="save-button" type="button" aria-label="Save New Collection campaign"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"></path></svg></button></div>
+          </div>
+        </article>
+        <article class="card" data-category="branding">
+          <div class="artwork art-desk" role="img" aria-label="Warm desk with letters and pressed flowers"></div>
+          <div class="card-body">
+            <div class="creator"><span class="avatar" style="--avatar:#0c584c">A</span><div class="creator-text"><strong>Andy Chen</strong><span>Archive identity kit</span></div></div>
+            <div class="card-actions"><span>11.1k views</span><button class="save-button" type="button" aria-label="Save Archive identity kit"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"></path></svg></button></div>
+          </div>
+        </article>
+        <article class="card" data-category="architecture product">
+          <div class="artwork art-city" role="img" aria-label="City building with oversized facade display"></div>
+          <div class="card-body">
+            <div class="creator"><span class="avatar" style="--avatar:#83837e">L</span><div class="creator-text"><strong>Ludwig Park</strong><span>Retail facade study</span></div></div>
+            <div class="card-actions"><span>19.5k views</span><button class="save-button" type="button" aria-label="Save Retail facade study"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"></path></svg></button></div>
+          </div>
+        </article>
+        <article class="card" data-category="architecture">
+          <div class="artwork art-garden" role="img" aria-label="Futuristic garden towers"></div>
+          <div class="card-body">
+            <div class="creator"><span class="avatar" style="--avatar:#d56e71">H</span><div class="creator-text"><strong>Hume Atelier</strong><span>Biophilic destination</span></div></div>
+            <div class="card-actions"><span>774 views</span><button class="save-button" type="button" aria-label="Save Biophilic destination"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"></path></svg></button></div>
+          </div>
+        </article>
+        <article class="card" data-category="character illustration">
+          <div class="artwork art-character" role="img" aria-label="Round pink character floating on blue background"></div>
+          <div class="card-body">
+            <div class="creator"><span class="avatar" style="--avatar:#e8819b">M</span><div class="creator-text"><strong>Mika Ito</strong><span>Soft mascot exploration</span></div></div>
+            <div class="card-actions"><span>736 views</span><button class="save-button" type="button" aria-label="Save Soft mascot exploration"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"></path></svg></button></div>
+          </div>
+        </article>
+        <article class="card" data-category="posters">
+          <div class="artwork art-cinema" role="img" aria-label="Moody cinema sign in teal fog"></div>
+          <div class="card-body">
+            <div class="creator"><span class="avatar" style="--avatar:#d56e71">H</span><div class="creator-text"><strong>Hume Atelier</strong><span>Late show poster frame</span></div></div>
+            <div class="card-actions"><span>456 views</span><button class="save-button" type="button" aria-label="Save Late show poster frame"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"></path></svg></button></div>
+          </div>
+        </article>
+        <article class="card" data-category="illustration">
+          <div class="artwork art-underwater" role="img" aria-label="Person drifting underwater in turquoise pool"></div>
+          <div class="card-body">
+            <div class="creator"><span class="avatar" style="--avatar:#83837e">L</span><div class="creator-text"><strong>Ludwig Park</strong><span>Weightless editorial</span></div></div>
+            <div class="card-actions"><span>1.7k views</span><button class="save-button" type="button" aria-label="Save Weightless editorial"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"></path></svg></button></div>
+          </div>
+        </article>
+        <article class="card" data-category="illustration">
+          <div class="artwork art-land" role="img" aria-label="Rider crossing a green field with sheep"></div>
+          <div class="card-body">
+            <div class="creator"><span class="avatar" style="--avatar:#d10070">C</span><div class="creator-text"><strong>Cheng Zhang</strong><span>Pastoral story frame</span></div></div>
+            <div class="card-actions"><span>1.9k views</span><button class="save-button" type="button" aria-label="Save Pastoral story frame"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"></path></svg></button></div>
+          </div>
+        </article>
+        <article class="card" data-category="illustration posters">
+          <div class="artwork art-flowers" role="img" aria-label="Bright flowers on a pale gridded background"></div>
+          <div class="card-body">
+            <div class="creator"><span class="avatar" style="--avatar:#f25f3d">N</span><div class="creator-text"><strong>Nora Vale</strong><span>Botanical ad system</span></div></div>
+            <div class="card-actions"><span>3.2k views</span><button class="save-button" type="button" aria-label="Save Botanical ad system"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"></path></svg></button></div>
+          </div>
+        </article>
+        <article class="card" data-category="posters branding">
+          <div class="artwork art-launch" role="img" aria-label="Minimal rocket poster reading ideas with liftoff"></div>
+          <div class="card-body">
+            <div class="creator"><span class="avatar" style="--avatar:#222">M</span><div class="creator-text"><strong>Muji Lab</strong><span>Launch poster direction</span></div></div>
+            <div class="card-actions"><span>2.4k views</span><button class="save-button" type="button" aria-label="Save Launch poster direction"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"></path></svg></button></div>
+          </div>
+        </article>
+        <article class="card" data-category="product ui">
+          <div class="artwork art-product" role="img" aria-label="Abstract product cube and interface surface"></div>
+          <div class="card-body">
+            <div class="creator"><span class="avatar" style="--avatar:#3867d6">R</span><div class="creator-text"><strong>Rin Systems</strong><span>Device launch module</span></div></div>
+            <div class="card-actions"><span>9.8k views</span><button class="save-button" type="button" aria-label="Save Device launch module"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"></path></svg></button></div>
+          </div>
+        </article>
+        <article class="card" data-category="architecture product">
+          <div class="artwork art-architecture" role="img" aria-label="Rounded architectural pavilion in muted landscape"></div>
+          <div class="card-body">
+            <div class="creator"><span class="avatar" style="--avatar:#6aae62">S</span><div class="creator-text"><strong>Studio North</strong><span>Modular pavilion kit</span></div></div>
+            <div class="card-actions"><span>5.1k views</span><button class="save-button" type="button" aria-label="Save Modular pavilion kit"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"></path></svg></button></div>
+          </div>
+        </article>
+      </section>
+      <section id="emptyState" class="empty-state" data-screen-label="05 Empty Category State">
+        <div>
+          <strong>No works in this view yet.</strong>
+          <p>Try another category or reset to All.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const state = {
+      filter: localStorage.getItem("prismary-filter") || "all",
+      compact: localStorage.getItem("prismary-compact") === "true",
+      focus: localStorage.getItem("prismary-focus") === "true",
+      saved: new Set(JSON.parse(localStorage.getItem("prismary-saved") || "[]"))
+    };
+
+    const tabs = Array.from(document.querySelectorAll(".tab"));
+    const cards = Array.from(document.querySelectorAll(".card"));
+    const emptyState = document.querySelector("#emptyState");
+    const densityInput = document.querySelector("#density");
+    const focusInput = document.querySelector("#focusMode");
+    const saveButtons = Array.from(document.querySelectorAll(".save-button"));
+
+    function persist() {
+      localStorage.setItem("prismary-filter", state.filter);
+      localStorage.setItem("prismary-compact", String(state.compact));
+      localStorage.setItem("prismary-focus", String(state.focus));
+      localStorage.setItem("prismary-saved", JSON.stringify(Array.from(state.saved)));
+    }
+
+    function applyState() {
+      let visibleCount = 0;
+      tabs.forEach((tab) => {
+        const isActive = tab.dataset.filter === state.filter;
+        tab.classList.toggle("active", isActive);
+        tab.setAttribute("aria-current", isActive ? "page" : "false");
+      });
+
+      cards.forEach((card, index) => {
+        const categories = card.dataset.category.split(" ");
+        const visible = state.filter === "all" || categories.includes(state.filter);
+        card.hidden = !visible;
+        if (visible) visibleCount += 1;
+        const saveButton = card.querySelector(".save-button");
+        saveButton.classList.toggle("saved", state.saved.has(String(index)));
+      });
+
+      document.body.classList.toggle("compact", state.compact);
+      document.body.classList.toggle("focus", state.focus);
+      densityInput.value = state.compact ? "1" : "0";
+      focusInput.checked = state.focus;
+      emptyState.classList.toggle("visible", visibleCount === 0);
+      persist();
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        state.filter = tab.dataset.filter;
+        applyState();
+      });
+    });
+
+    densityInput.addEventListener("input", () => {
+      state.compact = densityInput.value === "1";
+      applyState();
+    });
+
+    focusInput.addEventListener("change", () => {
+      state.focus = focusInput.checked;
+      applyState();
+    });
+
+    saveButtons.forEach((button, index) => {
+      button.addEventListener("click", () => {
+        const key = String(index);
+        if (state.saved.has(key)) {
+          state.saved.delete(key);
+        } else {
+          state.saved.add(key);
+        }
+        applyState();
+      });
+    });
+
+    applyState();
+  </script>
+</body>
+</html>

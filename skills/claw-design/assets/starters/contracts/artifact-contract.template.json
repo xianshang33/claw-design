@@ -1,0 +1,13 @@
+{
+  "artifact_type": "prototype",
+  "source_context": [],
+  "required_states": [],
+  "variants": [],
+  "tweaks": [],
+  "responsive_targets": [],
+  "assets": [],
+  "export_targets": ["html"],
+  "verification_commands": [],
+  "visual_references": [],
+  "handoff_notes": ""
+}

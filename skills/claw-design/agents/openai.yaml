@@ -1,0 +1,3 @@
+display_name: Claw Design
+short_description: Create verified design artifacts.
+default_prompt: /claw-design Create a verified design artifact from my brief and source materials.
